@@ -37,7 +37,7 @@ export class BrandInterface extends PlivoResource {
     /**
      * Get All Brand Detail
      * @method
-     * @param {object} params - params type and status to get all brand details.
+     * @param {object} params - params type, status and authplus_status to get all brand details.
      * @promise {object[]} returns list of Brand Object
      * @fail {Error} returns Error
      */
@@ -70,6 +70,29 @@ export class BrandInterface extends PlivoResource {
      * @fail {Error} return Error
      */
     trigger_otp(brandId: string): Promise<any>;
+
+    /**
+     * Trigger Auth+ for a brand: the business contact email gets a PIN to verify.
+     * Charged when accepted. If the call times out or returns a 500, check authplusStatus
+     * with get() before calling again: Auth+ may have started.
+     * @method
+     * @param {string} brandId - id of brand
+     * @param {object} params
+     * @param {string} [params.business_contact_email] - defaults to the email on the brand's profile
+     * @promise {object} return {@link PlivoGenericResponse} object
+     * @fail {Error} return Error
+     */
+    trigger_authplus(brandId: string, params?: { business_contact_email?: string }): Promise<any>;
+
+    /**
+     * Resend the Auth+ PIN email while Auth+ is in progress. The previous PIN stops working.
+     * Free, and allowed an hour after the last PIN email.
+     * @method
+     * @param {string} brandId - id of brand
+     * @promise {object} return {@link PlivoGenericResponse} object
+     * @fail {Error} return Error
+     */
+    resend_authplus(brandId: string): Promise<any>;
 
     /**
      * get BrandUsecases by given id
