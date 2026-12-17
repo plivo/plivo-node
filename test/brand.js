@@ -52,5 +52,43 @@ import {
         })
     });
 
+    it('should trigger Auth+ with an email', function() {
+      return client.brand.trigger_authplus('BRPXS6E', {business_contact_email: 'jane.doe@example.com'})
+        .then(function(response) {
+          assert.equal(response.message, 'Auth+ verification started.')
+          assert.equal(response.authplusStatus, 'INITIATED')
+        })
+    });
+
+    it('should trigger Auth+ with the email on the profile', function() {
+      return client.brand.trigger_authplus('B1QSGGS')
+        .then(function(response) {
+          assert.equal(response.authplusStatus, 'INITIATED')
+        })
+    });
+
+    it('should resend the Auth+ PIN email', function() {
+      return client.brand.resend_authplus('BRPXS6E')
+        .then(function(response) {
+          assert.equal(response.message, 'Verification email sent.')
+        })
+    });
+
+    it('should return the Auth+ fields on get', function () {
+      return client.brand.get('BRPXS6E')
+        .then(function (brand) {
+          assert.equal(brand.brand.authplusStatus, 'COMPLETED')
+          assert.equal(brand.brand.businessContactEmail, 'jane.doe@example.com')
+        })
+    });
+
+    it('should filter the list by Auth+ status', function () {
+      return client.brand.list({authplus_status: 'REQUIRED,FAILED'})
+        .then(function (brand) {
+          assert.equal(brand.brands.length, 1)
+          assert.equal(brand.brands[0].authplusStatus, 'REQUIRED')
+        })
+    });
+
 
   });
