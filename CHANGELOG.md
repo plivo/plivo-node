@@ -1,5 +1,5 @@
 # Change Log
-## [v4.80.0](https://github.com/plivo/plivo-node/tree/v4.80.0) (2026-12-16)
+## [v4.80.0](https://github.com/plivo/plivo-node/tree/v4.80.0) (2026-12-17)
 **Feature - Auth+ for 10DLC brands**
 - Added `brand.trigger_authplus(brandId, { business_contact_email })` to start Auth+ for a brand, and `brand.resend_authplus(brandId)` to resend the PIN email
 - `brand.get()` and `brand.list()` responses now include `authplusStatus` and `businessContactEmail`
